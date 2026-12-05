@@ -22,9 +22,10 @@ vi.mock('next/navigation', () => ({
 }));
 
 describe('App Router Server Component pages', () => {
-  it('renders HomePage with H1, four service chapters, and LocalBusiness JSON-LD', () => {
+  it('renders HomePage as a single 100dvh bookshelf section with four service links and JSON-LD', () => {
     const { container } = render(<HomePage />);
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/Crafted for print/i);
+    expect(container.querySelectorAll('section')).toHaveLength(1);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/Four chapters/i);
     expect(screen.getByRole('link', { name: /Publication/i })).toHaveAttribute(
       'href',
       '/services/publication',
@@ -33,7 +34,7 @@ describe('App Router Server Component pages', () => {
       'href',
       '/services/printing-solutions',
     );
-    expect(screen.getByRole('link', { name: /Explore Digital Studio Setup/i })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /Digital Studio Setup/i })).toHaveAttribute(
       'href',
       '/services/digital-studio-setup',
     );

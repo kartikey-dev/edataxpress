@@ -5,11 +5,14 @@ import { SiteFooter } from '@/components/site-footer';
 import { EnquiryForm } from '@/components/enquiry-form';
 import { ProductDetailView } from '@/components/product-detail-view';
 import { StudioRoomDiagram } from '@/components/studio-room-diagram';
-import { getProductBySlug } from '@/lib/content';
+import { LibraryBookshelf } from '@/components/library-bookshelf';
+import { SERVICES, getProductBySlug } from '@/lib/content';
+
+const pushMock = vi.fn();
 
 vi.mock('next/navigation', () => ({
   usePathname: () => '/',
-  useRouter: () => ({ push: vi.fn() }),
+  useRouter: () => ({ push: pushMock }),
   useSearchParams: () => new URLSearchParams(),
 }));
 
@@ -107,6 +110,37 @@ describe('ProductDetailView', () => {
     expect(
       screen.getByRole('heading', { level: 3, name: 'Lecture Recording & Training Studio' }),
     ).toBeInTheDocument();
+  });
+
+  it('renders four highlighted library books and triggers slide-left opening on click', async () => {
+    pushMock.mockReset();
+    vi.useFakeTimers();
+    const originalMatchMedia = window.matchMedia;
+    window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    }));
+
+    try {
+      render(<LibraryBookshelf services={SERVICES} />);
+      const studioBook = screen.getByRole('link', { name: /Digital Studio Setup/i });
+      expect(studioBook).toHaveAttribute('href', '/services/digital-studio-setup');
+
+      fireEvent.click(studioBook);
+      expect(screen.getByRole('status')).toHaveTextContent(/Digital Studio Setup/i);
+
+      vi.advanceTimersByTime(450);
+      expect(pushMock).toHaveBeenCalledWith('/services/digital-studio-setup');
+    } finally {
+      window.matchMedia = originalMatchMedia;
+      vi.useRealTimers();
+    }
   });
 
   it('renders grouped specifications table and datasheet download link when verified specs are supplied', () => {
