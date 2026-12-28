@@ -95,15 +95,22 @@ export function StudioRoomDiagram() {
               width="448"
               height="248"
               rx="4"
-              fill="#f7f4ee"
-              stroke="#cfc6ba"
+              fill="var(--paper)"
+              stroke="var(--rule)"
               strokeWidth="1.5"
             />
             {/* Front display wall */}
-            <line x1="120" y1="36" x2="360" y2="36" stroke="#121110" strokeWidth="2" />
-            <rect x="165" y="42" width="150" height="16" rx="2" fill="#121110" />
-            <rect x="171" y="46" width="138" height="8" rx="1" fill="#c4121a" />
-            <text x="240" y="74" textAnchor="middle" fontSize="11" fontWeight="700" fill="#121110">
+            <line x1="120" y1="36" x2="360" y2="36" stroke="var(--ink)" strokeWidth="2" />
+            <rect x="165" y="42" width="150" height="16" rx="2" fill="var(--ink)" />
+            <rect x="171" y="46" width="138" height="8" rx="1" fill="var(--brand-red)" />
+            <text
+              x="240"
+              y="74"
+              textAnchor="middle"
+              fontSize="11"
+              fontWeight="700"
+              fill="var(--ink)"
+            >
               65&quot; INTERACTIVE FLAT PANEL
             </text>
 
@@ -111,8 +118,8 @@ export function StudioRoomDiagram() {
             <path
               className="svg-dash"
               d="M170 58 L74 220 L406 220 L310 58"
-              fill="rgba(196, 18, 26, 0.05)"
-              stroke="#c4121a"
+              fill="color-mix(in srgb, var(--brand-red) 5%, transparent)"
+              stroke="var(--brand-red)"
               strokeOpacity="0.45"
               strokeDasharray="5 5"
               strokeWidth="1.3"
@@ -121,32 +128,46 @@ export function StudioRoomDiagram() {
             {/* Optional studio lighting */}
             {concept.showLighting ? (
               <g className="fade-swap">
-                <circle cx="90" cy="96" r="14" fill="#ffffff" stroke="#c4121a" strokeWidth="1.5" />
+                <circle
+                  cx="90"
+                  cy="96"
+                  r="14"
+                  fill="var(--surface)"
+                  stroke="var(--brand-red)"
+                  strokeWidth="1.5"
+                />
                 <circle
                   className="svg-pulse"
                   cx="90"
                   cy="96"
                   r="20"
-                  stroke="#c4121a"
+                  stroke="var(--brand-red)"
                   strokeOpacity="0.45"
                   strokeWidth="1.2"
                   fill="none"
                 />
-                <text x="90" y="130" textAnchor="middle" fontSize="10" fill="#57524c">
+                <text x="90" y="130" textAnchor="middle" fontSize="10" fill="var(--ink-soft)">
                   Studio Light
                 </text>
-                <circle cx="390" cy="96" r="14" fill="#ffffff" stroke="#c4121a" strokeWidth="1.5" />
+                <circle
+                  cx="390"
+                  cy="96"
+                  r="14"
+                  fill="var(--surface)"
+                  stroke="var(--brand-red)"
+                  strokeWidth="1.5"
+                />
                 <circle
                   className="svg-pulse"
                   cx="390"
                   cy="96"
                   r="20"
-                  stroke="#c4121a"
+                  stroke="var(--brand-red)"
                   strokeOpacity="0.45"
                   strokeWidth="1.2"
                   fill="none"
                 />
-                <text x="390" y="130" textAnchor="middle" fontSize="10" fill="#57524c">
+                <text x="390" y="130" textAnchor="middle" fontSize="10" fill="var(--ink-soft)">
                   Studio Light
                 </text>
               </g>
@@ -155,15 +176,15 @@ export function StudioRoomDiagram() {
             {/* Optional camera & mic pickup */}
             {concept.showCamera ? (
               <g className="fade-swap">
-                <rect x="214" y="114" width="52" height="22" rx="3" fill="#121110" />
-                <circle cx="240" cy="125" r="5" fill="#f7f4ee" />
+                <rect x="214" y="114" width="52" height="22" rx="3" fill="var(--ink)" />
+                <circle cx="240" cy="125" r="5" fill="var(--paper)" />
                 <text
                   x="240"
                   y="152"
                   textAnchor="middle"
                   fontSize="10"
                   fontWeight="600"
-                  fill="#121110"
+                  fill="var(--ink)"
                 >
                   Camera &amp; Audio Pickup
                 </text>
@@ -178,10 +199,17 @@ export function StudioRoomDiagram() {
               height="60"
               rx="3"
               fill="#ffffff"
-              stroke="#121110"
+              stroke="var(--ink)"
               strokeWidth="1.3"
             />
-            <text x="240" y="208" textAnchor="middle" fontSize="11" fontWeight="600" fill="#57524c">
+            <text
+              x="240"
+              y="208"
+              textAnchor="middle"
+              fontSize="11"
+              fontWeight="600"
+              fill="var(--ink-soft)"
+            >
               {concept.seatingLabel}
             </text>
           </svg>

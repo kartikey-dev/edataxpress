@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { BUSINESS_PROFILE, getSiteUrl } from './business';
 import { INDEXABLE_ROUTES } from './navigation';
 import { PRODUCTS } from './products';
-import { SERVICES, type ServicePillar } from './services';
+import { SERVICE_LIBRARY, type ServicePillar } from './services';
 
 export type BreadcrumbItem = {
   readonly name: string;
@@ -87,8 +87,8 @@ export function buildRobotsConfig(siteUrl = getSiteUrl()): MetadataRoute.Robots 
 }
 
 export function buildLlmsText(siteUrl = getSiteUrl()): string {
-  const serviceLines = SERVICES.map(
-    (service) => `- ${service.title}: ${siteUrl}/services/${service.slug}`,
+  const serviceLines = SERVICE_LIBRARY.map(
+    (service) => `- ${service.title}: ${siteUrl}${service.href}`,
   );
   const productLines = PRODUCTS.map(
     (product) => `- ${product.title}: ${siteUrl}/products/${product.slug}`,

@@ -1,11 +1,12 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { EnquiryForm } from '@/components/enquiry-form';
 import { ProductDetailView } from '@/components/product-detail-view';
 import { StudioRoomDiagram } from '@/components/studio-room-diagram';
-import { getProductBySlug } from '@/lib/content';
+import { ServicesLibrary } from '@/components/services-library';
+import { SERVICE_LIBRARY, getProductBySlug } from '@/lib/content';
 
 vi.mock('next/navigation', () => ({
   usePathname: () => '/',
@@ -137,6 +138,152 @@ describe('ProductDetailView', () => {
   });
 });
 
+describe('ServicesLibrary', () => {
+  it('starts with six selectable books and no open-book panel', () => {
+    render(<ServicesLibrary />);
+
+    const shelf = screen.getByRole('list', { name: /services library/i });
+    expect(shelf).toBeInTheDocument();
+    expect(shelf).toHaveClass('physical-book-stack');
+    expect(within(shelf).getAllByRole('listitem')).toHaveLength(6);
+    expect(screen.queryByRole('region', { name: /open book/i })).not.toBeInTheDocument();
+    for (const service of SERVICE_LIBRARY) {
+      const button = screen.getByRole('button', {
+        name: `Open ${service.title} service details`,
+      });
+      expect(button).toHaveAttribute('aria-pressed', 'false');
+      expect(button.tagName).toBe('BUTTON');
+      expect(button).toHaveAttribute('tabindex', '0');
+      const book = button.closest('[data-service-book]');
+      expect(book).toHaveAttribute('data-service-book', service.slug);
+      expect(book?.querySelector('.physical-book-spine-title')).toHaveTextContent(service.title);
+      expect(book?.querySelector('.physical-book-page-block')).toBeInTheDocument();
+      expect(book?.querySelector('.physical-book-front-cover')).toBeInTheDocument();
+      expect(book?.querySelector('.physical-book-top-edge')).toBeInTheDocument();
+      expect(book?.querySelector('.physical-book-bottom-edge')).toBeInTheDocument();
+      expect(book?.getAttribute('style')).toContain('--book-thickness');
+    }
+  });
+
+  it.each(SERVICE_LIBRARY)(
+    'opens and closes the $title book with its route and enquiry links',
+    async (service) => {
+      render(<ServicesLibrary />);
+
+      fireEvent.click(
+        screen.getByRole('button', { name: `Open ${service.title} service details` }),
+      );
+
+      const shelf = screen.getByRole('list', { name: /services library/i });
+      expect(within(shelf).getAllByRole('listitem')).toHaveLength(5);
+      expect(
+        screen.queryByRole('button', { name: `Open ${service.title} service details` }),
+      ).not.toBeInTheDocument();
+      const openBook = screen.getByRole('region', { name: service.title });
+      expect(openBook).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: service.title })).toBeInTheDocument();
+      expect(openBook.querySelector('.physical-open-hinged-back')).toBeNull();
+      expect(openBook.querySelector('.physical-open-right-page h2')).toHaveTextContent(
+        service.title,
+      );
+      expect(screen.getByRole('link', { name: /Explore Service/i })).toHaveAttribute(
+        'href',
+        service.href,
+      );
+      expect(screen.getByRole('link', { name: /Enquire Now/i })).toHaveAttribute(
+        'href',
+        `/contact?service=${service.slug}`,
+      );
+
+      fireEvent.click(screen.getByRole('button', { name: `Close ${service.title} book` }));
+      expect(openBook).toHaveAttribute('data-phase', 'closing');
+      fireEvent(openBook, new Event('animationend', { bubbles: true }));
+      expect(within(shelf).getAllByRole('listitem')).toHaveLength(6);
+      expect(screen.queryByRole('region', { name: /open book/i })).not.toBeInTheDocument();
+    },
+  );
+
+  it('restores the previous book and opens another after the spread closes', async () => {
+    render(<ServicesLibrary />);
+    fireEvent.click(screen.getByRole('button', { name: 'Open Publication service details' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Open DTP service details' }));
+
+    expect(screen.getByRole('region', { name: 'Publication' })).toHaveAttribute(
+      'data-phase',
+      'closing',
+    );
+    fireEvent(
+      screen.getByRole('region', { name: 'Publication' }),
+      new Event('animationend', { bubbles: true }),
+    );
+    await screen.findByRole('region', { name: 'DTP' });
+    expect(
+      screen.getByRole('button', { name: 'Open Publication service details' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'Open DTP service details' }),
+    ).not.toBeInTheDocument();
+    expect(
+      within(screen.getByRole('list', { name: /services library/i })).getAllByRole('listitem'),
+    ).toHaveLength(5);
+  });
+
+  it('ignores duplicate close-completion events and keeps the new selection open', async () => {
+    render(<ServicesLibrary />);
+    fireEvent.click(screen.getByRole('button', { name: 'Open Publication service details' }));
+    const previousSpread = screen.getByRole('region', { name: 'Publication' });
+    fireEvent.click(screen.getByRole('button', { name: 'Open Printing service details' }));
+
+    fireEvent(previousSpread, new Event('animationend', { bubbles: true }));
+    expect(await screen.findByRole('region', { name: 'Printing Solutions' })).toBeInTheDocument();
+    fireEvent(previousSpread, new Event('animationend', { bubbles: true }));
+
+    expect(screen.getByRole('region', { name: 'Printing Solutions' })).toBeInTheDocument();
+    expect(screen.getAllByRole('region')).toHaveLength(1);
+    expect(
+      within(screen.getByRole('list', { name: /services library/i })).getAllByRole('listitem'),
+    ).toHaveLength(5);
+  });
+
+  it('queues the latest stable service id during closing when switching rapidly', async () => {
+    render(<ServicesLibrary />);
+    fireEvent.click(screen.getByRole('button', { name: 'Open Publication service details' }));
+    const publicationSpread = screen.getByRole('region', { name: 'Publication' });
+    fireEvent.click(screen.getByRole('button', { name: 'Open Printing service details' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Open Studio Setup service details' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Open DTP service details' }));
+    fireEvent(publicationSpread, new Event('animationend', { bubbles: true }));
+
+    expect(await screen.findByRole('region', { name: 'DTP' })).toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Printing Solutions' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Digital Studio Setup' })).not.toBeInTheDocument();
+    expect(screen.getAllByRole('region')).toHaveLength(1);
+    expect(
+      within(screen.getByRole('list', { name: /services library/i })).getAllByRole('listitem'),
+    ).toHaveLength(5);
+  });
+
+  it('moves focus into the open book and restores it to the selected book on close', async () => {
+    render(<ServicesLibrary />);
+    const publicationBook = screen.getByRole('button', {
+      name: 'Open Publication service details',
+    });
+    publicationBook.focus();
+    fireEvent.click(publicationBook);
+
+    const heading = screen.getByRole('heading', { name: 'Publication' });
+    expect(document.activeElement).toBe(heading);
+    fireEvent.click(screen.getByRole('button', { name: 'Close Publication book' }));
+    fireEvent(
+      screen.getByRole('region', { name: 'Publication' }),
+      new Event('animationend', { bubbles: true }),
+    );
+    expect(document.activeElement).toBe(
+      screen.getByRole('button', { name: 'Open Publication service details' }),
+    );
+  });
+});
+
 describe('EnquiryForm', () => {
   beforeEach(() => {
     vi.restoreAllMocks();
@@ -181,6 +328,17 @@ describe('EnquiryForm', () => {
       );
       expect(screen.getByRole('status')).toHaveTextContent(/received/i);
     });
+  });
+
+  it('preselects new DTP and LMS service enquiry contexts', () => {
+    const { unmount } = render(<EnquiryForm initialService="dtp" />);
+    expect(screen.getByLabelText(/Service interest/i)).toHaveValue('dtp');
+    expect(screen.getByRole('option', { name: 'DTP' })).toBeInTheDocument();
+
+    unmount();
+    render(<EnquiryForm initialService="lms-testing-platform" />);
+    expect(screen.getByLabelText(/Service interest/i)).toHaveValue('lms-testing-platform');
+    expect(screen.getByRole('option', { name: 'LMS & Testing Platform' })).toBeInTheDocument();
   });
 
   it('shows accessible field validation errors and handles server failure gracefully', async () => {

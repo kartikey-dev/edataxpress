@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { PRODUCTS, SERVICES } from '@/lib/content';
+import { PRODUCTS, SERVICE_LIBRARY } from '@/lib/content';
 import { validateEnquiryPayload, type EnquiryServiceOption } from '@/lib/enquiry';
 
 type FieldErrors = Partial<
@@ -236,7 +236,7 @@ export function EnquiryForm({
             aria-describedby={errors.service ? 'error-service' : undefined}
           >
             <option value="general">General enquiry</option>
-            {SERVICES.map((item) => (
+            {SERVICE_LIBRARY.map((item) => (
               <option key={item.slug} value={item.slug}>
                 {item.title}
               </option>

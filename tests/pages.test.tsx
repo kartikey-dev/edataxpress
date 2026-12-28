@@ -9,6 +9,8 @@ import PublicationServicePage from '@/app/services/publication/page';
 import PrintingSolutionsPage from '@/app/services/printing-solutions/page';
 import DigitalStudioSetupPage from '@/app/services/digital-studio-setup/page';
 import DigitalMarketingPage from '@/app/services/digital-marketing/page';
+import DtpPage from '@/app/services/dtp/page';
+import LmsTestingPlatformPage from '@/app/services/lms-testing-platform/page';
 import InteractiveFlatPanel65Page from '@/app/products/interactive-flat-panel-65/page';
 import ContactPage from '@/app/contact/page';
 import PrivacyPolicyPage from '@/app/privacy-policy/page';
@@ -54,7 +56,8 @@ describe('App Router Server Component pages', () => {
 
   it('renders ServicesOverviewPage and all four service landing pages', () => {
     const { unmount: unmountOverview } = render(<ServicesOverviewPage />);
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/Four pillars/i);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/Six services/i);
+    expect(screen.getAllByRole('button', { name: /Open .* service details/i })).toHaveLength(6);
     unmountOverview();
 
     const { unmount: unmountPub } = render(<PublicationServicePage />);
@@ -84,6 +87,40 @@ describe('App Router Server Component pages', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: 'Digital Marketing' }),
     ).toBeInTheDocument();
+  });
+
+  it('renders new DTP and LMS & Testing Platform pages with pending-content placeholders', () => {
+    const { unmount: unmountDtp } = render(<DtpPage />);
+    expect(screen.getByRole('heading', { level: 1, name: 'DTP' })).toBeInTheDocument();
+    expect(screen.getAllByText('Service details are pending owner approval.')).toHaveLength(2);
+    expect(screen.getByRole('link', { name: /Enquire about DTP/i })).toHaveAttribute(
+      'href',
+      '/contact?service=dtp',
+    );
+    unmountDtp();
+
+    render(<LmsTestingPlatformPage />);
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'LMS & Testing Platform' }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByText('Service details are pending owner approval.')).toHaveLength(2);
+    expect(
+      screen.getByRole('link', { name: /Enquire about LMS & Testing Platform/i }),
+    ).toHaveAttribute('href', '/contact?service=lms-testing-platform');
+  });
+
+  it('keeps the services library responsive and disables its motion under reduced-motion preference', () => {
+    const css = readFileSync(resolve(process.cwd(), 'app/globals.css'), 'utf8');
+    expect(css).toContain('@media (max-width: 760px)');
+    expect(css).toContain('@media (max-width: 520px)');
+    expect(css).toMatch(
+      /\.physical-book-stack\s*\{[^}]*display:\s*flex;[^}]*flex-direction:\s*column;/,
+    );
+    expect(css).not.toMatch(/\.physical-book-stack\s*\{[^}]*grid-template-columns:/);
+    expect(css).toContain('transform-origin: right center');
+    expect(css).toMatch(
+      /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.physical-open-book,[\s\S]*?animation: none;/,
+    );
   });
 
   it('renders InteractiveFlatPanel65Page, ContactPage, and NotFoundPage', () => {

@@ -7,8 +7,10 @@
 - About: https://www.edataxpress.com/about
 - Services overview: https://www.edataxpress.com/services
 - Publication: https://www.edataxpress.com/services/publication
-- Printing Solutions: https://www.edataxpress.com/services/printing-solutions
-- Digital Studio Setup: https://www.edataxpress.com/services/digital-studio-setup
+- Printing: https://www.edataxpress.com/services/printing-solutions
+- Studio Setup: https://www.edataxpress.com/services/digital-studio-setup
+- DTP: https://www.edataxpress.com/services/dtp
+- LMS & Testing Platform: https://www.edataxpress.com/services/lms-testing-platform
 - Digital Marketing: https://www.edataxpress.com/services/digital-marketing
 - Interactive Flat Panel 65-Inch: https://www.edataxpress.com/products/interactive-flat-panel-65
 - Contact and location: https://www.edataxpress.com/contact

@@ -7,6 +7,7 @@ import {
   BUSINESS_PROFILE,
   getSiteUrl,
   SERVICES,
+  SERVICE_LIBRARY,
   getServiceBySlug,
   PRODUCTS,
   getProductBySlug,
@@ -86,6 +87,37 @@ describe('Four service pillars', () => {
   });
 });
 
+describe('Six service library books', () => {
+  it('defines the requested books with unique, existing or approved new route destinations', () => {
+    expect(SERVICE_LIBRARY.map((service) => service.title)).toEqual([
+      'Publication',
+      'Printing',
+      'Studio Setup',
+      'DTP',
+      'LMS & Testing Platform',
+      'Digital Marketing',
+    ]);
+    expect(new Set(SERVICE_LIBRARY.map((service) => service.slug)).size).toBe(6);
+    expect(SERVICE_LIBRARY.map((service) => service.href)).toEqual([
+      '/services/publication',
+      '/services/printing-solutions',
+      '/services/digital-studio-setup',
+      '/services/dtp',
+      '/services/lms-testing-platform',
+      '/services/digital-marketing',
+    ]);
+  });
+
+  it('keeps unconfirmed DTP and LMS content clearly marked without invented capabilities', () => {
+    for (const slug of ['dtp', 'lms-testing-platform']) {
+      const service = SERVICE_LIBRARY.find((item) => item.slug === slug);
+      expect(service?.contentStatus).toBe('pending-owner-approval');
+      expect(service?.intro).toMatch(/pending owner approval/i);
+      expect(service?.capabilities).toEqual(['Capabilities pending owner approval.']);
+    }
+  });
+});
+
 describe('Interactive Flat Panel 65-inch product model', () => {
   it('includes the 65-inch IFP product without fabricating unconfirmed model or competitor specs', () => {
     expect(PRODUCTS.length).toBeGreaterThanOrEqual(1);
@@ -108,6 +140,8 @@ describe('Navigation, redirects, and SEO generators', () => {
     expect(navHrefs).toEqual(['/', '/about', '/services', '/contact']);
 
     expect(FOOTER_LINKS.some((link) => link.href === '/services/digital-studio-setup')).toBe(true);
+    expect(FOOTER_LINKS.some((link) => link.href === '/services/dtp')).toBe(true);
+    expect(FOOTER_LINKS.some((link) => link.href === '/services/lms-testing-platform')).toBe(true);
     expect(FOOTER_LINKS.some((link) => link.href === '/products/interactive-flat-panel-65')).toBe(
       true,
     );
@@ -157,6 +191,10 @@ describe('Navigation, redirects, and SEO generators', () => {
     const sitemap = buildSitemapEntries();
     expect(sitemap.length).toBe(INDEXABLE_ROUTES.length);
     expect(sitemap.some((entry) => entry.url.endsWith('/services/digital-studio-setup'))).toBe(
+      true,
+    );
+    expect(sitemap.some((entry) => entry.url.endsWith('/services/dtp'))).toBe(true);
+    expect(sitemap.some((entry) => entry.url.endsWith('/services/lms-testing-platform'))).toBe(
       true,
     );
     expect(sitemap.some((entry) => entry.url.endsWith('/products/interactive-flat-panel-65'))).toBe(
