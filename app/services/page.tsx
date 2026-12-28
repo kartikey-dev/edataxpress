@@ -2,18 +2,17 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Breadcrumbs } from '@/components/breadcrumbs';
-import { ChapterGraphic } from '@/components/chapter-graphic';
-import { SERVICES, buildBreadcrumbJsonLd, getProductBySlug } from '@/lib/content';
+import { ServicesLibrary } from '@/components/services-library';
+import { buildBreadcrumbJsonLd, getProductBySlug } from '@/lib/content';
 
 export const metadata: Metadata = {
-  title: 'Services — Publication, Printing, Digital Studio Setup & Marketing',
+  title: 'Services Library | eDataXpress',
   description:
-    'Explore the four core service pillars at eDataXpress in Delhi: Publication, Printing Solutions, Digital Studio Setup, and Digital Marketing.',
+    'Explore the eDataXpress services library and open a chapter for service details and enquiry links.',
   alternates: { canonical: '/services' },
   openGraph: {
-    title: 'Services | eDataXpress',
-    description:
-      'Publication, Printing Solutions, Digital Studio Setup, and Digital Marketing in Delhi.',
+    title: 'Services Library | eDataXpress',
+    description: 'Open a service chapter or start an enquiry with eDataXpress.',
     url: '/services',
   },
 };
@@ -33,7 +32,7 @@ export default function ServicesOverviewPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <section className="page-hero">
+      <section className="page-hero services-library-hero">
         <div className="container">
           <Breadcrumbs items={breadcrumbs} />
           <div className="eyebrow">
@@ -41,46 +40,34 @@ export default function ServicesOverviewPage() {
             Service Catalogue
           </div>
           <h1>
-            Four pillars designed to work
+            Six services, each with
             <br />
-            <em>together cleanly.</em>
+            <em>a chapter of its own.</em>
           </h1>
           <p className="lead">
-            From shaping a manuscript and running print production to equipping interactive
-            classrooms and launching outreach campaigns, explore how each chapter supports your
-            organization.
+            Choose a book to open its service chapter. Details awaiting owner approval are clearly
+            marked on the page.
           </p>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container pillar-grid">
-          {SERVICES.map((service) => (
-            <Link key={service.slug} className="pillar-card" href={`/services/${service.slug}`}>
-              <div className="pillar-card-top">
-                <span>
-                  {service.chapter} / {service.shortLabel}
-                </span>
-                <span className="pillar-card-arrow" aria-hidden="true">
-                  ↗
-                </span>
+      <section className="section services-library-section">
+        <div className="container">
+          <div className="section-header">
+            <div>
+              <div className="eyebrow">
+                <span className="eyebrow-rule" />
+                The Services Library
               </div>
-              <div className="pillar-card-media">
-                <Image
-                  src={service.image.src}
-                  alt={service.image.alt}
-                  fill
-                  sizes="(max-width: 580px) 92vw, (max-width: 1024px) 46vw, 23vw"
-                />
-              </div>
-              <h3>{service.title}</h3>
-              <p>{service.summary}</p>
-              <ChapterGraphic slug={service.slug} />
-              <span className="pillar-card-link">
-                View {service.shortLabel} <span aria-hidden="true">→</span>
-              </span>
-            </Link>
-          ))}
+              <h2>
+                Choose a chapter to <em>open the book.</em>
+              </h2>
+            </div>
+            <p>
+              Each book opens here. Use the chapter links for the full page or start an enquiry.
+            </p>
+          </div>
+          <ServicesLibrary />
         </div>
       </section>
 

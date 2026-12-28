@@ -1,5 +1,33 @@
 export type ServiceSlug =
-  'publication' | 'printing-solutions' | 'digital-studio-setup' | 'digital-marketing';
+  | 'publication'
+  | 'printing-solutions'
+  | 'digital-studio-setup'
+  | 'dtp'
+  | 'lms-testing-platform'
+  | 'digital-marketing';
+
+export type ServiceLibraryItem = {
+  readonly slug: ServiceSlug;
+  readonly chapter: string;
+  readonly title: string;
+  readonly shortLabel: string;
+  readonly href: `/services/${ServiceSlug}`;
+  readonly intro: string;
+  readonly capabilities: readonly string[];
+  readonly image: {
+    readonly src: string;
+    readonly alt: string;
+  };
+  readonly appearance: ServiceBookAppearance;
+  readonly contentStatus: 'existing-service-copy' | 'pending-owner-approval';
+};
+
+export type ServiceBookAppearance = {
+  readonly widthPercent: number;
+  readonly thicknessPx: number;
+  readonly offsetPx: number;
+  readonly spineColor: string;
+};
 
 export type ServiceDeliverable = {
   readonly title: string;
@@ -369,4 +397,84 @@ export const SERVICES: readonly ServicePillar[] = [
 
 export function getServiceBySlug(slug: string): ServicePillar | undefined {
   return SERVICES.find((service) => service.slug === slug);
+}
+
+const serviceLibraryEntry = (
+  source: ServicePillar,
+  title: string,
+  chapter: string,
+): ServiceLibraryItem => ({
+  slug: source.slug,
+  chapter,
+  title,
+  shortLabel: source.shortLabel,
+  href: `/services/${source.slug}`,
+  intro: source.intro,
+  capabilities: source.deliverables.map((item) => item.title),
+  image: { src: source.image.src, alt: source.image.alt },
+  appearance: {
+    publication: { widthPercent: 94, thicknessPx: 58, offsetPx: -12, spineColor: '#713B3D' },
+    'printing-solutions': {
+      widthPercent: 88,
+      thicknessPx: 48,
+      offsetPx: 18,
+      spineColor: '#334B4A',
+    },
+    'digital-studio-setup': {
+      widthPercent: 98,
+      thicknessPx: 62,
+      offsetPx: -19,
+      spineColor: '#37404D',
+    },
+    'digital-marketing': { widthPercent: 91, thicknessPx: 50, offsetPx: 10, spineColor: '#674045' },
+    dtp: { widthPercent: 84, thicknessPx: 44, offsetPx: 23, spineColor: '#70583D' },
+    'lms-testing-platform': {
+      widthPercent: 100,
+      thicknessPx: 54,
+      offsetPx: -4,
+      spineColor: '#40594E',
+    },
+  }[source.slug],
+  contentStatus: 'existing-service-copy',
+});
+
+export const SERVICE_LIBRARY: readonly ServiceLibraryItem[] = [
+  serviceLibraryEntry(SERVICES[0], 'Publication', '01'),
+  serviceLibraryEntry(SERVICES[1], 'Printing', '02'),
+  serviceLibraryEntry(SERVICES[2], 'Studio Setup', '03'),
+  {
+    slug: 'dtp',
+    chapter: '04',
+    title: 'DTP',
+    shortLabel: 'DTP',
+    href: '/services/dtp',
+    intro: 'Service details are pending owner approval.',
+    capabilities: ['Capabilities pending owner approval.'],
+    image: {
+      src: '/images/publishing-studio.webp',
+      alt: 'Illustrative publishing workspace; DTP service details are pending owner approval',
+    },
+    appearance: { widthPercent: 84, thicknessPx: 44, offsetPx: 23, spineColor: '#70583D' },
+    contentStatus: 'pending-owner-approval',
+  },
+  {
+    slug: 'lms-testing-platform',
+    chapter: '05',
+    title: 'LMS & Testing Platform',
+    shortLabel: 'LMS & Testing Platform',
+    href: '/services/lms-testing-platform',
+    intro: 'Service details are pending owner approval.',
+    capabilities: ['Capabilities pending owner approval.'],
+    image: {
+      src: '/images/digital-studio-setup.webp',
+      alt: 'Illustrative digital studio; LMS and testing platform details are pending owner approval',
+    },
+    appearance: { widthPercent: 100, thicknessPx: 54, offsetPx: -4, spineColor: '#40594E' },
+    contentStatus: 'pending-owner-approval',
+  },
+  serviceLibraryEntry(SERVICES[3], 'Digital Marketing', '06'),
+];
+
+export function getServiceLibraryItem(slug: string): ServiceLibraryItem | undefined {
+  return SERVICE_LIBRARY.find((service) => service.slug === slug);
 }

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type FocusEvent } from 'react';
-import { BUSINESS_PROFILE, PRIMARY_NAV, SERVICES, PRODUCTS } from '@/lib/content';
+import { BUSINESS_PROFILE, PRIMARY_NAV, SERVICE_LIBRARY, PRODUCTS } from '@/lib/content';
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -151,17 +151,17 @@ export function SiteHeader() {
                         All Services Overview
                       </Link>
                       <div className="nav-dropdown-divider" />
-                      {SERVICES.map((service) => (
+                      {SERVICE_LIBRARY.map((service) => (
                         <Link
                           key={service.slug}
-                          href={`/services/${service.slug}`}
+                          href={service.href}
                           aria-current={
                             pathname === `/services/${service.slug}` ? 'page' : undefined
                           }
                           onClick={closeAllMenus}
                         >
                           <span className="nav-dropdown-chapter">{service.chapter}</span>
-                          <span>{service.title}</span>
+                          <span>{service.shortLabel}</span>
                         </Link>
                       ))}
                       <div className="nav-dropdown-divider" />

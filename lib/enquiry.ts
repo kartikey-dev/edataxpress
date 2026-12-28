@@ -1,7 +1,6 @@
-import { SERVICES, PRODUCTS } from './content';
+import { SERVICE_LIBRARY, PRODUCTS, type ServiceSlug } from './content';
 
-export type EnquiryServiceOption =
-  'publication' | 'printing-solutions' | 'digital-studio-setup' | 'digital-marketing' | 'general';
+export type EnquiryServiceOption = ServiceSlug | 'general';
 
 export type ValidatedEnquiry = {
   readonly name: string;
@@ -22,7 +21,10 @@ export type ValidationResult =
       readonly spamDetected?: boolean;
     };
 
-const VALID_SERVICES = new Set<string>([...SERVICES.map((s) => s.slug), 'general']);
+const VALID_SERVICES = new Set<string>([
+  ...SERVICE_LIBRARY.map((service) => service.slug),
+  'general',
+]);
 
 const VALID_PRODUCTS = new Set<string>(PRODUCTS.map((p) => p.slug));
 

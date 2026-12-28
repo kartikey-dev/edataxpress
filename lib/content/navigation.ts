@@ -1,4 +1,4 @@
-import { SERVICES } from './services';
+import { SERVICE_LIBRARY } from './services';
 import { PRODUCTS } from './products';
 
 export type NavItem = {
@@ -25,9 +25,9 @@ export const PRIMARY_NAV: readonly NavItem[] = [
   { label: 'Contact', href: '/contact' },
 ];
 
-export const SERVICE_NAV_ITEMS: readonly NavItem[] = SERVICES.map((service) => ({
+export const SERVICE_NAV_ITEMS: readonly NavItem[] = SERVICE_LIBRARY.map((service) => ({
   label: service.shortLabel,
-  href: `/services/${service.slug}`,
+  href: service.href,
 }));
 
 export const FOOTER_LINKS: readonly NavItem[] = [
@@ -67,8 +67,8 @@ export const INDEXABLE_ROUTES: readonly IndexableRoute[] = [
   { path: '', changeFrequency: 'monthly', priority: 1 },
   { path: '/about', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/services', changeFrequency: 'monthly', priority: 0.85 },
-  ...SERVICES.map((service) => ({
-    path: `/services/${service.slug}`,
+  ...SERVICE_LIBRARY.map((service) => ({
+    path: service.href,
     changeFrequency: 'monthly' as const,
     priority: service.slug === 'digital-studio-setup' ? 0.9 : 0.8,
   })),

@@ -15,7 +15,7 @@ export function ChapterGraphic({ slug }: { slug: ServiceSlug }) {
             stroke="currentColor"
             strokeWidth="1.3"
           />
-          <line x1="15" y1="14" x2="46" y2="14" stroke="#c4121a" strokeWidth="1.6" />
+          <line x1="15" y1="14" x2="46" y2="14" stroke="var(--brand-red)" strokeWidth="1.6" />
           <line
             x1="15"
             y1="22"
@@ -52,7 +52,7 @@ export function ChapterGraphic({ slug }: { slug: ServiceSlug }) {
             strokeOpacity="0.45"
             strokeWidth="1.3"
           />
-          <circle cx="98" cy="30" r="3" fill="#c4121a" />
+          <circle cx="98" cy="30" r="3" fill="var(--brand-red)" />
         </svg>
       );
     case 'printing-solutions':
@@ -79,9 +79,9 @@ export function ChapterGraphic({ slug }: { slug: ServiceSlug }) {
             strokeWidth="1.3"
           />
           <circle cx="92" cy="22" r="12" stroke="currentColor" strokeWidth="1.3" />
-          <line x1="92" y1="6" x2="92" y2="38" stroke="#c4121a" strokeWidth="1.3" />
-          <line x1="76" y1="22" x2="108" y2="22" stroke="#c4121a" strokeWidth="1.3" />
-          <circle cx="92" cy="22" r="3.5" fill="#c4121a" />
+          <line x1="92" y1="6" x2="92" y2="38" stroke="var(--brand-red)" strokeWidth="1.3" />
+          <line x1="76" y1="22" x2="108" y2="22" stroke="var(--brand-red)" strokeWidth="1.3" />
+          <circle cx="92" cy="22" r="3.5" fill="var(--brand-red)" />
         </svg>
       );
     case 'digital-studio-setup':
@@ -98,13 +98,13 @@ export function ChapterGraphic({ slug }: { slug: ServiceSlug }) {
           />
           <line x1="40" y1="37" x2="40" y2="42" stroke="currentColor" strokeWidth="1.5" />
           <line x1="28" y1="42" x2="52" y2="42" stroke="currentColor" strokeWidth="1.5" />
-          <circle cx="40" cy="21" r="4.5" fill="#c4121a" />
+          <circle cx="40" cy="21" r="4.5" fill="var(--brand-red)" />
           <circle
             className="svg-pulse"
             cx="40"
             cy="21"
             r="9"
-            stroke="#c4121a"
+            stroke="var(--brand-red)"
             strokeOpacity="0.55"
             strokeWidth="1.2"
           />
@@ -116,7 +116,7 @@ export function ChapterGraphic({ slug }: { slug: ServiceSlug }) {
           />
           <path
             d="M93 9C103 16 103 28 93 35"
-            stroke="#c4121a"
+            stroke="var(--brand-red)"
             strokeWidth="1.4"
             strokeLinecap="round"
           />
@@ -141,18 +141,18 @@ export function ChapterGraphic({ slug }: { slug: ServiceSlug }) {
             strokeOpacity="0.55"
             strokeWidth="1.3"
           />
-          <circle cx="34" cy="22" r="4" fill="#c4121a" />
+          <circle cx="34" cy="22" r="4" fill="var(--brand-red)" />
           <path
             className="svg-dash"
             d="M52 28L74 18L88 22L106 10"
-            stroke="#c4121a"
+            stroke="var(--brand-red)"
             strokeWidth="1.8"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
           <polyline
             points="98,10 106,10 106,18"
-            stroke="#c4121a"
+            stroke="var(--brand-red)"
             strokeWidth="1.8"
             strokeLinecap="round"
             strokeLinejoin="round"

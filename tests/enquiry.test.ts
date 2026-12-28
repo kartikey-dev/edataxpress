@@ -25,6 +25,19 @@ describe('Enquiry payload validation', () => {
     }
   });
 
+  it('accepts the new DTP and LMS service enquiry contexts', () => {
+    for (const service of ['dtp', 'lms-testing-platform']) {
+      const result = validateEnquiryPayload({
+        name: 'Samira Rao',
+        email: 'samira@example.org',
+        service,
+        message: `Please contact me about ${service} service information.`,
+        consent: true,
+      });
+      expect(result.ok).toBe(true);
+    }
+  });
+
   it('rejects missing required fields, invalid email, invalid phone, missing consent, and oversized input', () => {
     const invalid = validateEnquiryPayload({
       name: 'A',
